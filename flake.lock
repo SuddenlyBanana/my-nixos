@@ -504,11 +504,11 @@
     },
     "secrets": {
       "locked": {
-        "lastModified": 1795267168,
-        "narHash": "sha256-BvSvEqmRODKUefv1FjMKn59VkNvF2BXiGJFIRK4MwbY=",
+        "lastModified": 1795828167,
+        "narHash": "sha256-/KmsX/ufdMwLrfIZ9Wu7ha4XhIsGovwfvvhTxvatPcI=",
         "ref": "refs/heads/main",
-        "rev": "4fb9c1fc9a47b9e6d87fd47321cb3e5396a5b0a3",
-        "revCount": 34,
+        "rev": "66eb68cb8dd58b8f5733562d86b44c83c3fbbf68",
+        "revCount": 39,
         "type": "git",
         "url": "ssh://git@github.com/SuddenlyBanana/private-nixos"
       },

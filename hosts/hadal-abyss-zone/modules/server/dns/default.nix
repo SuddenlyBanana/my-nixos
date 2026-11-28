@@ -45,6 +45,7 @@ in
           "::1 allow"
           "${secrets.privateIps.subnets.homelabLan} allow"
           "${secrets.privateIps.float-play.v6} allow"
+          "${secrets.privateIps.prefixes.homelabUla}:ff00::2/128 allow"
         ];
         hide-identity = "yes";
         hide-version = "yes";

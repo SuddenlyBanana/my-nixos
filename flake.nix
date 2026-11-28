@@ -92,6 +92,7 @@
         headspace = {
           system = systemLinux-x86_64;
           overlays = [ nix-gaming-edge.overlays.default ];
+          permittedInsecurePackages = [ "broadcom-sta-6.30.223.271-59-7.3.5" ];
           deployment = {
             targetHost = "headspace.local";
             targetUser = "niko";
@@ -126,7 +127,7 @@
           system = systemLinux-x86_64;
           deployment = {
             # Prefer stable in-band IPv6; .local on br-mgmt remains an OOB fallback.
-            targetHost = secrets.privateIps.hadal-abyss-zone.static.v6;
+            targetHost = "hadal-abyss-zone.infra.windows.moe";
             targetUser = "workspace";
             buildOnTarget = true;
             tags = [ "server" ];
@@ -149,7 +150,7 @@
         float-play = {
           system = systemLinux-x86_64;
           deployment = {
-            targetHost = secrets.publicIps.float-play.v6;
+            targetHost = "float-play.infra.windows.moe";
             targetUser = "workspace";
             tags = [
               "server"
@@ -201,9 +202,7 @@
             (h.overlays or [ ]) ++ nixpkgs.lib.optional (h.system == systemLinux-x86_64) openbaoOverlay;
           config = {
             allowUnfree = true;
-            permittedInsecurePackages = [
-              "broadcom-sta-6.30.223.271-59-7.3.3"
-            ];
+            permittedInsecurePackages = h.permittedInsecurePackages or [ ];
           };
         };
       pkgsLinux = hostPkgs { system = systemLinux-x86_64; };

@@ -8,6 +8,13 @@
 
 let
   nat64 = import ../../../../../modules/server/nat64-topology.nix { inherit secrets; };
+  loadJool = "${pkgs.bash}/bin/bash ${
+    pkgs.replaceVars ./load-jool.sh {
+      KERNEL = "${config.boot.kernelPackages.kernel}/${config.system.boot.loader.kernelFile}";
+      MODULE_DIR = "${config.system.modulesTree}/lib/modules";
+      MODPROBE = "${pkgs.kmod}/bin/modprobe";
+    }
+  }";
   firewall = pkgs.replaceVars ./firewall.sh {
     XTABLES_LIBDIR = "${
       pkgs.buildEnv {
@@ -53,17 +60,10 @@ in
     };
   };
 
-  # The firewall starts before network.target/Jool's instance service. The
-  # JOOL target must already be registered when its scoped rules are installed.
-  boot.kernelModules = [ "jool" ];
-  systemd.services.firewall.after = [ "systemd-modules-load.service" ];
-
-  # The booted generation may not include Jool yet. Use this generation's
-  # module tree; modprobe still requires modules for the running kernel.
-  systemd.services.systemd-modules-load.environment.MODULE_DIR =
-    "${config.system.modulesTree}/lib/modules";
-  systemd.services.jool-nat64-hadal.environment.MODULE_DIR =
-    "${config.system.modulesTree}/lib/modules";
+  systemd.services.jool-nat64-hadal.serviceConfig = {
+    BindReadOnlyPaths = [ "/run/booted-system/kernel" ];
+    ExecStartPre = lib.mkForce loadJool;
+  };
 
   boot.kernel.sysctl = {
     "net.ipv4.ip_forward" = lib.mkDefault 1;
@@ -75,7 +75,11 @@ in
   # Jool's scoped rules use the NixOS iptables firewall hooks.
   networking.nftables.enable = lib.mkForce false;
   networking.firewall = {
-    extraCommands = "${pkgs.bash}/bin/bash ${firewall} start";
+    # Register the JOOL target before installing rules, including on reload.
+    extraCommands = ''
+      ${loadJool}
+      ${pkgs.bash}/bin/bash ${firewall} start
+    '';
     extraStopCommands = "${pkgs.bash}/bin/bash ${firewall} stop";
   };
 }

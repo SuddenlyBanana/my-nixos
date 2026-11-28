@@ -27,4 +27,9 @@
   time.timeZone = "Etc/UTC";
 
   system.stateVersion = "26.05";
+
+  users.users.workspace.openssh.authorizedKeys.keys = [
+  "restrict ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPdKD64Xzosu+XBBo1ttm8uSpQtLyiLZWfhAn+S5pEe/ root@headspace"
+];
+
 }

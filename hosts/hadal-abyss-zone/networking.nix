@@ -102,6 +102,11 @@ in
           ip6 daddr ${secrets.privateIps.hadal-abyss-zone.static.v6} \
           tcp dport 22 \
           accept comment "in-band hadal SSH from homelab LAN"
+        iifname "br-lan" \
+          ip6 saddr ${secrets.privateIps.subnets.homeLan} \
+          ip6 daddr ${secrets.privateIps.hadal-abyss-zone.static.v6} \
+          tcp dport 22 \
+          accept comment "in-band hadal SSH from internal LAN"
       '';
 
       interfaces = {

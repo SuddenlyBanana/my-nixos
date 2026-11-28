@@ -29,4 +29,21 @@
   };
 
   system.stateVersion = "25.11";
+
+  nix = {
+    distributedBuilds = true;
+    settings.builders-use-substitutes = true;
+
+    buildMachines = [
+      {
+        hostName = "hadal-abyss-zone.infra.windows.moe";
+        protocol = "ssh-ng";
+        sshUser = "workspace";
+        sshKey = "/root/.ssh/hadal-builder";
+        system = "x86_64-linux";
+        maxJobs = 6;
+        supportedFeatures = [ "big-parallel" ];
+      }
+    ];
+  };
 }

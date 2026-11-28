@@ -1,14 +1,16 @@
-{ secrets, ... }:
+{ lib, secrets, ... }:
 
 let
   windowsMoe = secrets.zones.float-play.windowsMoeZone.name;
   mail = import ../../../../../modules/server/mail-topology.nix { inherit secrets; };
+  topology = import ../../../../hadal-abyss-zone/modules/virt/microvms/topology.nix { inherit secrets; };
   websiteDomain = secrets.zones.float-play.domain1Zone.name;
   wapHost = "wap.${websiteDomain}";
   wwwHost = "www.${websiteDomain}";
   vaultHost = "vault.${windowsMoe}";
-  rke2Address = "${secrets.privateIps.prefixes.homelabUla}:9::20";
+  rke2Address = topology.service.rke2Address;
   rke2IngressHttpPort = 30080;
+  nitroxPort = 11000;
 in
 {
   security.acme = {
@@ -23,6 +25,16 @@ in
     recommendedOptimisation = true;
     recommendedProxySettings = true;
     recommendedTlsSettings = true;
+
+    streamConfig = lib.mkBefore ''
+      server {
+          listen ${secrets.publicIps.float-play.v4}:${toString nitroxPort} udp reuseport;
+          listen [${secrets.publicIps.float-play.v6}]:${toString nitroxPort} udp reuseport;
+          proxy_bind ${secrets.privateIps.float-play.v6};
+          proxy_pass [${rke2Address}]:${toString topology.cluster.nitroxNodePort};
+          proxy_timeout 60s;
+      }
+    '';
 
     appendHttpConfig = ''
       map $host $access_log_enabled {
@@ -164,4 +176,5 @@ in
     80
     443
   ];
+  networking.firewall.allowedUDPPorts = [ nitroxPort ];
 }

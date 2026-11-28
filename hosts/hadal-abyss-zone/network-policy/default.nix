@@ -82,6 +82,17 @@ in
         tcp dport { ${ingressPorts} } \
         accept comment "float-play to RKE2 ingress"
 
+      iifname "wg0" oifname "br-web" \
+        ip6 saddr ${secrets.privateIps.float-play.v6}/128 \
+        ip6 daddr ${topology.service.rke2Address}/128 \
+        udp dport ${toString topology.cluster.nitroxNodePort} \
+        counter accept comment "float-play UDP proxy to Nitrox"
+
+      iifname "br-lan" oifname "br-web" \
+        ip6 saddr ${protected} ip6 daddr ${topology.service.rke2Address}/128 \
+        udp dport ${toString topology.cluster.nitroxNodePort} \
+        counter accept comment "LAN and VPN clients to Nitrox"
+
       iifname "br-web" oifname "wg0" \
         ip6 saddr ${topology.service.rke2Address}/128 ip6 daddr ${mail.relayAddress}/128 \
         tcp dport ${toString mail.relayPort} accept comment "RKE2 to float-play SMTP relay"

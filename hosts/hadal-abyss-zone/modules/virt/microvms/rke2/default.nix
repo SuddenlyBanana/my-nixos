@@ -198,6 +198,12 @@ in
             "/var/lib/hadal-pv/vaultwarden"
           ];
 
+          systemd.tmpfiles.rules = [
+            "d /var/lib/rancher/rke2/local-pv/nitrox 2770 root 1000 - -"
+            "d /var/lib/rancher/rke2/local-pv/nitrox/game 0755 root root - -"
+            "d /var/lib/rancher/rke2/local-pv/nitrox/data 0700 1000 1000 - -"
+          ];
+
           # Generic IPv6 MASQUERADE can choose a SLAAC global address, which
           # float-play does not accept over WireGuard. The node's route source
           # preference does not control forwarded pod masquerading. Own this

@@ -25,5 +25,6 @@ in
     serviceCidr = "${ula}:400::/112";
     dnsAddress = "${ula}:400::a";
     ingressHttpNodePort = 30080;
+    nitroxNodePort = 31000;
   };
 }
