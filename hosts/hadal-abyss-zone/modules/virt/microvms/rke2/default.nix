@@ -145,6 +145,8 @@ in
 
           services.rke2 = {
             enable = true;
+            # Upgrade the cluster from 1.34 through 1.35 before adopting 1.36.
+            package = pkgs.rke2_1_35;
             role = "server";
             cni = "cilium";
             cisHardening = true;

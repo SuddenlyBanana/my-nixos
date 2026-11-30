@@ -15,6 +15,7 @@ in
     hostAddress = "${ula}:200::1";
     postgresqlAddress = "${ula}:200::10";
     openbaoAddress = "${ula}:200::21";
+    asteriskAddress = "${ula}:200::22";
   };
 
   cluster = {

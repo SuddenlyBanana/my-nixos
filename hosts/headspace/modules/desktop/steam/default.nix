@@ -1,4 +1,9 @@
-{ nix-gaming-edge, pkgs, ... }:
+{
+  lib,
+  nix-gaming-edge,
+  pkgs,
+  ...
+}:
 
 let
   steamGpuPstate = pkgs.writeShellApplication {
@@ -9,13 +14,15 @@ let
   steamGamemodeRun = pkgs.writeShellApplication {
     name = "steam-gamemode-run";
     runtimeInputs = [ pkgs.gamemode ];
-    text = builtins.readFile (
-      pkgs.replaceVars ./steam-gamemode-run {
-        gamemodeLib64 = "${pkgs.gamemode.lib}/lib";
-        gamemodeLib32 = "${pkgs.pkgsi686Linux.gamemode.lib}/lib";
-        systemctl = "${pkgs.systemd}/bin/systemctl";
-      }
-    );
+    text =
+      lib.replaceStrings
+        [ "@gamemodeLib64@" "@gamemodeLib32@" "@systemctl@" ]
+        [
+          "${pkgs.gamemode.lib}/lib"
+          "${pkgs.pkgsi686Linux.gamemode.lib}/lib"
+          "${pkgs.systemd}/bin/systemctl"
+        ]
+        (builtins.readFile ./steam-gamemode-run);
   };
 in
 {

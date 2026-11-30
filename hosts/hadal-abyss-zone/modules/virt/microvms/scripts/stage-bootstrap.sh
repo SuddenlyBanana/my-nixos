@@ -44,5 +44,8 @@ case "$BOOTSTRAP_VM" in
     copy_secret flux-known-hosts flux-known-hosts optional
     copy_secret restic-password restic-password optional
     ;;
+  asterisk)
+    copy_secret asterisk-pjsip-auth pjsip-auth.conf
+    ;;
   *) exit 2 ;;
 esac

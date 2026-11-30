@@ -9,6 +9,7 @@
     hadal.storage.automaticActivation = lib.mkForce false;
     hadal.backups.enable = lib.mkForce false;
     hadal.microvms = {
+      asterisk.autostart = lib.mkForce false;
       openbao.autostart = lib.mkForce false;
       postgresql.autostart = lib.mkForce false;
       rke2.autostart = lib.mkForce false;

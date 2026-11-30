@@ -10,6 +10,7 @@
     ./postgresql
     ./openbao
     ./rke2
+    ./asterisk
   ];
 
   hadal.microvms = {

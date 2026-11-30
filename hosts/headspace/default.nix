@@ -1,4 +1,4 @@
-{ ... }:
+{ pkgs-unstable, ... }:
 
 {
   imports = [
@@ -16,6 +16,9 @@
   ];
 
   networking.hostName = "headspace";
+
+  # mbpfan 2.5 supports the applesmc hwmon interface introduced in Linux 7.3.
+  services.mbpfan.package = pkgs-unstable.mbpfan;
 
   time.timeZone = "Europe/Warsaw";
 

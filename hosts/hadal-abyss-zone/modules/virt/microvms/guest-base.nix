@@ -85,11 +85,11 @@
 
   environment.systemPackages = [ pkgs.xfsprogs ];
 
-  services.journald.extraConfig = ''
-    ForwardToConsole=yes
-    TTYPath=/dev/console
-    MaxLevelConsole=notice
-  '';
+  services.journald.settings.Journal = {
+    ForwardToConsole = true;
+    TTYPath = "/dev/console";
+    MaxLevelConsole = "notice";
+  };
 
   system.stateVersion = "26.05";
 }

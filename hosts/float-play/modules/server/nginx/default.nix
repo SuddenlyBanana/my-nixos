@@ -3,6 +3,7 @@
 let
   windowsMoe = secrets.zones.float-play.windowsMoeZone.name;
   mail = import ../../../../../modules/server/mail-topology.nix { inherit secrets; };
+  teleinfotekWebHost = "www.${mail.domain}";
   topology = import ../../../../hadal-abyss-zone/modules/virt/microvms/topology.nix { inherit secrets; };
   websiteDomain = secrets.zones.float-play.domain1Zone.name;
   wapHost = "wap.${websiteDomain}";
@@ -20,6 +21,7 @@ in
 
   services.nginx = {
     enable = true;
+    workerProcesses = 1;
 
     recommendedGzipSettings = true;
     recommendedOptimisation = true;
@@ -75,6 +77,32 @@ in
       };
     };
 
+    virtualHosts."reject-unmatched" = {
+      default = true;
+      serverName = "_";
+      rejectSSL = true;
+
+      # IPv4 HTTP already has a default that forwards to the RKE2 ingress.
+      listen = [
+        {
+          addr = "[${secrets.publicIps.float-play.v6}]";
+          port = 80;
+        }
+        {
+          addr = secrets.publicIps.float-play.v4;
+          port = 443;
+          ssl = true;
+        }
+        {
+          addr = "[${secrets.publicIps.float-play.v6}]";
+          port = 443;
+          ssl = true;
+        }
+      ];
+
+      extraConfig = "return 444;";
+    };
+
     virtualHosts.${wapHost} = {
       listenAddresses = [ secrets.publicIps.float-play.v4 ];
       enableACME = true;
@@ -114,14 +142,21 @@ in
       '';
     };
 
-    # Serve the placeholder locally. Stalwart's domain certificate also covers
-    # the apex, so retain its HTTP-01 fallback alongside nginx's own tokens.
+    # Stalwart's domain certificate also covers the apex, so retain its
+    # HTTP-01 fallback alongside nginx's own tokens.
     virtualHosts.${mail.domain} = {
       listenAddresses = [ secrets.publicIps.float-play.v4 "[${secrets.publicIps.float-play.v6}]" ];
       enableACME = true;
       addSSL = true;
       acmeFallbackHost = "[${rke2Address}]:30808";
       extraConfig = "proxy_bind ${mail.relayAddress};";
+      locations."/".return = "301 https://${teleinfotekWebHost}$request_uri";
+    };
+
+    virtualHosts.${teleinfotekWebHost} = {
+      listenAddresses = [ secrets.publicIps.float-play.v4 "[${secrets.publicIps.float-play.v6}]" ];
+      enableACME = true;
+      addSSL = true;
       root = ./teleinfotek;
       locations."/".tryFiles = "$uri $uri/ =404";
     };

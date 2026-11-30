@@ -1,5 +1,5 @@
 _: prev:
-
+# slop bullshit I don't even know what's happening here but it ""works""
 let
   # buildPackages' LLVM scope still supplies a cross compiler here.
   hostClang = prev.pkgsBuildBuild.llvmPackages_21.clang;

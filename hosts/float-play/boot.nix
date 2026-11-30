@@ -4,6 +4,7 @@
   boot = {
     loader = {
       systemd-boot.enable = true;
+      systemd-boot.bootCounting.enable = true;
       efi.canTouchEfiVariables = true;
     };
 

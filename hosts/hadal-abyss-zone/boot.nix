@@ -31,7 +31,7 @@ in
           "400-secureboot-separator.pcrlock.d/300-0x00000000.pcrlock"
         ];
       };
-      configurationLimit = 8;
+      configurationLimit = 4;
     };
 
     kernel.sysctl = {
@@ -45,7 +45,6 @@ in
     };
 
     initrd = {
-      systemd.enable = true;
       luks.devices.cryptroot.crypttabExtraOpts = [ "tpm2-device=auto" ];
       availableKernelModules = [
         "xhci_pci"

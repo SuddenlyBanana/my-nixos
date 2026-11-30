@@ -8,6 +8,14 @@
 
 let
   cfg = config.hadal.bootstrap;
+  asteriskEnabled = config.hadal.microvms.asterisk.enable;
+  asteriskSecret = "asterisk-pjsip-auth";
+  encryptedFiles = lib.filterAttrs (name: _: name != asteriskSecret || asteriskEnabled) cfg.encryptedFiles;
+  guests = [
+    "openbao"
+    "postgresql"
+    "rke2"
+  ] ++ lib.optional asteriskEnabled "asterisk";
   stage = pkgs.writeShellApplication {
     name = "stage-hadal-bootstrap";
     runtimeInputs = [ pkgs.coreutils ];
@@ -30,6 +38,7 @@ let
     "restic-password"
     "backup-role-id"
     "backup-secret-id"
+    asteriskSecret
   ];
 in
 {
@@ -47,6 +56,10 @@ in
         assertion = lib.all (name: builtins.elem name names) (builtins.attrNames cfg.encryptedFiles);
         message = "Unknown hadal.bootstrap.encryptedFiles entry.";
       }
+      {
+        assertion = !asteriskEnabled || encryptedFiles ? ${asteriskSecret};
+        message = "The Asterisk MicroVM requires hadalBootstrap.${asteriskSecret} from private-nixos.";
+      }
     ];
     age.secrets = lib.mapAttrs' (
       name: file:
@@ -55,15 +68,11 @@ in
         mode = "0400";
         owner = "root";
       }
-    ) cfg.encryptedFiles;
+    ) encryptedFiles;
 
     systemd.services =
       lib.genAttrs
-        (map (name: "hadal-bootstrap-${name}") [
-          "openbao"
-          "postgresql"
-          "rke2"
-        ])
+        (map (name: "hadal-bootstrap-${name}") guests)
         (
           unit:
           let
@@ -76,7 +85,9 @@ in
               "microvm-virtiofsd@${name}.service"
               "microvm@${name}.service"
             ];
-            restartTriggers = builtins.attrValues cfg.encryptedFiles;
+            restartTriggers = builtins.attrValues (
+              lib.filterAttrs (key: _: (name == "asterisk") == (key == asteriskSecret)) encryptedFiles
+            );
             environment.BOOTSTRAP_VM = name;
             serviceConfig = {
               Type = "oneshot";
@@ -88,11 +99,7 @@ in
         )
       //
         lib.genAttrs
-          (map (name: "microvm-virtiofsd@${name}") [
-            "openbao"
-            "postgresql"
-            "rke2"
-          ])
+          (map (name: "microvm-virtiofsd@${name}") guests)
           (
             unit:
             let

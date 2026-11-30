@@ -28,7 +28,7 @@
       nssmdns4 = false;
       nssmdns6 = false;
       openFirewall = true;
-      publish.enable = false;
+      settings.publish."disable-publishing" = true;
     };
     resolved = {
       enable = true;

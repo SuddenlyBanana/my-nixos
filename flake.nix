@@ -1,13 +1,14 @@
 {
   inputs = {
     # System version
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     # Import only OpenBao from this independently locked security-update source.
     nixpkgs-openbao.url = "github:NixOS/nixpkgs/nixos-26.05";
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      # 26.11 until Home Manager publishes release-26.11.
+      url = "github:nix-community/home-manager/5f5abf5eb8de62d954232f3797b5bf4505656b91";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     terranix = {
@@ -23,7 +24,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     lanzaboote = {
-      url = "github:nix-community/lanzaboote/v1.1.0";
+      url = "github:nix-community/lanzaboote/v1.2.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     zen-browser = {
@@ -92,7 +93,7 @@
         headspace = {
           system = systemLinux-x86_64;
           overlays = [ nix-gaming-edge.overlays.default ];
-          permittedInsecurePackages = [ "broadcom-sta-6.30.223.271-59-7.3.5" ];
+          permittedInsecurePackages = [ "broadcom-sta-6.30.223.271-63-7.3.6" ];
           deployment = {
             targetHost = "headspace.local";
             targetUser = "niko";
@@ -126,7 +127,6 @@
         hadal-abyss-zone = {
           system = systemLinux-x86_64;
           deployment = {
-            # Prefer stable in-band IPv6; .local on br-mgmt remains an OOB fallback.
             targetHost = "hadal-abyss-zone.infra.windows.moe";
             targetUser = "workspace";
             buildOnTarget = true;
@@ -173,7 +173,7 @@
         ipace = {
           system = systemLinux-aarch64;
           deployment = {
-            targetHost = "ipace.local";
+            targetHost = "ipace.home.arpa";
             targetUser = "workspace";
             buildOnTarget = true;
             tags = [
@@ -339,6 +339,7 @@
                   skopeo
                   postgresql_17
                   shellcheck
+                  age
                 ]
               );
           };

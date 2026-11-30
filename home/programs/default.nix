@@ -5,6 +5,7 @@
     nix-flatpak.homeManagerModules.nix-flatpak
 
     ./fish
+    ./ssh
     ./zoxide
     ./nnn
     ./btop
@@ -25,9 +26,7 @@
     ./mpv
     ./vesktop
 
-    ./sober
-    ./bottles
-    ./impactor
+    ./flatpaks
   ];
 
   home.packages = with pkgs; [
@@ -56,6 +55,9 @@
     # Network tools
     dig
     iperf3
+    netcat
+    arping
+    wireshark
 
     qemu
     python3
@@ -67,16 +69,8 @@
     apfsprogs
 
     pkgs-unstable.signal-desktop
-    (pkgs-unstable.kicad.override {
-      addons = with pkgs-unstable.kicadAddons; [
-        kikit
-        kikit-library
-      ];
-    })
-    pkgs-unstable.kikit
     libreoffice
     onlyoffice-desktopeditors
-    darktable
     (heroic.override {
       extraPkgs = pkgs': with pkgs'; [
         gamemode
@@ -86,9 +80,20 @@
     peazip
     unrar
     chromium
-  ];
 
-  services.flatpak.packages = [
-    "com.github.tchx84.Flatseal"
+    (pkgs-unstable.kicad.override {
+      addons = with pkgs-unstable.kicadAddons; [
+        kikit
+        kikit-library
+      ];
+    })
+    pkgs-unstable.kikit
+    freecad
+
+    darktable
+    kdePackages.kolourpaint
+    krita
+    inkscape
+    blender
   ];
 }
