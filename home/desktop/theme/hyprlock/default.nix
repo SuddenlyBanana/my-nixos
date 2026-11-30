@@ -23,6 +23,7 @@
       outer_color = "rgb(c6a0f6)";
       inner_color = "rgb(24273a)";
       font_color = "rgb(cad3f5)";
+      font_family = "Segoe UI";
       placeholder_text = "<i>Password…</i>";
       fail_color = "rgb(ed8796)";
       fail_text = "<i>$FAIL <b>($ATTEMPTS)</b></i>";
@@ -38,7 +39,7 @@
         text = ''cmd[update:1000] echo "$(date '+%H:%M')"'';
         color = "rgb(cad3f5)";
         font_size = 72;
-        font_family = "JetBrainsMono Nerd Font";
+        font_family = "Segoe UI";
         position = "0, 80";
         halign = "center";
         valign = "center";
@@ -48,7 +49,7 @@
         text = ''cmd[update:1000] echo "$(date '+%A, %d %B')"'';
         color = "rgb(a5adcb)";
         font_size = 16;
-        font_family = "JetBrainsMono Nerd Font";
+        font_family = "Segoe UI";
         position = "0, 25";
         halign = "center";
         valign = "center";

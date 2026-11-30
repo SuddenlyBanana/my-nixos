@@ -31,7 +31,10 @@ in
           "400-secureboot-separator.pcrlock.d/300-0x00000000.pcrlock"
         ];
       };
-      configurationLimit = 4;
+      # A loader update keeps two PCR 4 measurements. Each generation adds
+      # both the normal UKI and the storage-provisioning UKI, so keep at most
+      # two generations within systemd-pcrlock's eight-alternative limit.
+      configurationLimit = 2;
     };
 
     kernel.sysctl = {

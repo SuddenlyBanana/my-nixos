@@ -1,15 +1,18 @@
 * {
-  font-family: "JetBrainsMono Nerd Font";
-  font-size: 14px;
+  font-family: "Segoe UI", "JetBrainsMono Nerd Font", sans-serif;
+  font-size: 18px;
 }
 
 window {
-  background-color: #24273a;
-  border: 2px solid #c6a0f6;
-  border-radius: 12px;
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
 }
 
 #outer-box {
+  background-color: #24273a;
+  border: 2px solid #c6a0f6;
+  border-radius: 12px;
   padding: 12px;
 }
 

@@ -14,12 +14,14 @@ let
   playerctl = lib.getExe pkgs.playerctl;
   wpctl = lib.getExe' pkgs.wireplumber "wpctl";
   eject = lib.getExe' pkgs.util-linux "eject";
-  systemctl = lib.getExe' pkgs.systemd "systemctl";
+  uwsm = lib.getExe pkgs.uwsm;
   screenshotDirectory = "${config.home.homeDirectory}/Pictures/Screenshots";
 in {
   wayland.windowManager.hyprland = {
     enable = true;
     configType = "lua";
+    # UWSM starts and stops the graphical session.
+    systemd.enable = false;
 
     settings = {
       monitor = [
@@ -88,7 +90,7 @@ in {
       playerctl = "${playerctl}",
       wpctl = "${wpctl}",
       eject = "${eject}",
-      systemctl = "${systemctl}",
+      uwsm = "${uwsm}",
       screenshot_directory = "${screenshotDirectory}",
     }
   '';

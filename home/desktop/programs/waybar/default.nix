@@ -24,6 +24,7 @@ in {
       pulseaudio.on-click = pavucontrol;
       network.on-click = nmConnectionEditor;
       clock.format = "{:%a, %d %b  %H:%M}";
+      tray.spacing = 8;
       battery.format = "{capacity}% {icon}";
       battery.format-icons = [ "󰂎" "󰁺" "󰁻" "󰁼" "󰁽" "󰁾" "󰁿" "󰂀" "󰂁" "󰂂" "󰁹" ];
       "custom/power-profile" = {

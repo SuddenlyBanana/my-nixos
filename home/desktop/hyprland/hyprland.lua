@@ -8,6 +8,7 @@ hl.bind(mod .. " + RETURN", hl.dsp.exec_cmd(paths.kitty))
 hl.bind(mod .. " + Q", hl.dsp.window.close())
 hl.bind(mod .. " + SHIFT + Q", hl.dsp.window.kill())
 hl.bind(mod .. " + M", hl.dsp.exec_cmd(paths.hyprshutdown))
+hl.bind(mod .. " + SHIFT + M", hl.dsp.exec_cmd(paths.uwsm .. "stop"))
 hl.bind(mod .. " + E", hl.dsp.exec_cmd(paths.dolphin))
 hl.bind(mod .. " + SPACE", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mod .. " + F", hl.dsp.window.fullscreen({ mode = "fullscreen" }))
@@ -55,7 +56,7 @@ hl.bind("XF86Eject", hl.dsp.exec_cmd(paths.eject), { locked = true })
 -- User bindings
 hl.bind(mod .. " + L", hl.dsp.exec_cmd(paths.hyprlock))
 hl.bind(mod .. " + SHIFT + C", hl.dsp.exec_cmd(
-    paths.wayshot .. " -g --clipboard " .. paths.screenshot_directory
+    paths.wayshot .. " --clipboard " .. paths.screenshot_directory .. " -g"
 ))
 hl.bind(mod .. " + V", hl.dsp.exec_cmd(paths.cliphist .. " list | " .. paths.wofi
     .. " --dmenu | " .. paths.cliphist .. " decode | " .. paths.wl_copy))
@@ -85,10 +86,9 @@ for workspace = 1, 10 do
 end
 
 hl.on("hyprland.start", function()
+    if os.getenv("UWSM_FINALIZE_VARNAMES") then
+        hl.exec_cmd(paths.uwsm .. " finalize")
+    end
     hl.exec_cmd(paths.wl_paste .. " --type text --watch " .. paths.cliphist .. " store")
     hl.exec_cmd(paths.wl_paste .. " --type image --watch " .. paths.cliphist .. " store")
-end)
-
-hl.on("hyprland.shutdown", function()
-    hl.exec_cmd(paths.systemctl .. " --user stop hyprland-session.target")
 end)

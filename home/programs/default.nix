@@ -40,6 +40,7 @@
     jq
     minicom
     picocom
+    age
 
     # System utils
     pciutils
@@ -62,6 +63,7 @@
     qemu
     python3
     openocd
+    bubblewrap
 
     gptfdisk
     wimlib
@@ -80,13 +82,17 @@
     peazip
     unrar
     chromium
+    pkgs-unstable.bitwarden-desktop
+    pkgs-unstable.bitwarden-cli
 
-    (pkgs-unstable.kicad.override {
+    ((pkgs-unstable.kicad.override {
       addons = with pkgs-unstable.kicadAddons; [
         kikit
         kikit-library
       ];
-    })
+    }).overrideAttrs (previous: {
+      makeWrapperArgs = previous.makeWrapperArgs ++ [ "--set GTK_THEME Adwaita:dark" ];
+    }))
     pkgs-unstable.kikit
     freecad
 

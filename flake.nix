@@ -7,9 +7,13 @@
     nixpkgs-openbao.url = "github:NixOS/nixpkgs/nixos-26.05";
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
     home-manager = {
-      # 26.11 until Home Manager publishes release-26.11.
-      url = "github:nix-community/home-manager/5f5abf5eb8de62d954232f3797b5bf4505656b91";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
+    };
+    colmena = {
+      url = "github:nix-community/colmena/v0.5.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.stable.follows = "nixpkgs";
     };
     terranix = {
       url = "github:terranix/terranix";
@@ -51,6 +55,7 @@
       nixpkgs-openbao,
       nixos-hardware,
       home-manager,
+      colmena,
       terranix,
       agenix,
       disko,
@@ -245,6 +250,8 @@
         }
       ) hosts;
 
+      colmenaHive = colmena.lib.makeHive self.outputs.colmena;
+
       colmena = {
         meta = {
           nixpkgs = hostPkgs { system = systemLinux-x86_64; };
@@ -319,7 +326,7 @@
           devops = pkgs.mkShell {
             packages =
               (with pkgs; [
-                colmena
+                pkgs.colmena
                 opentofu
                 agenix.packages.${system}.default
                 terraform-providers.dmacvicar_libvirt

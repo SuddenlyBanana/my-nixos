@@ -9,6 +9,8 @@
       "${secrets.privateIps.ipace.v4}/24"
     ];
     networkConfig = {
+      # Keep the existing DHCP addresses and routes during the static address rollout.
+      DHCP = "yes";
       IPv6AcceptRA = true;
       MulticastDNS = true;
     };

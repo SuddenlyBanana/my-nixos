@@ -10,7 +10,7 @@ in {
   gtk = {
     enable = true;
     font = {
-      name = "JetBrainsMono Nerd Font";
+      name = "Segoe UI";
       size = 10;
     };
     theme = {

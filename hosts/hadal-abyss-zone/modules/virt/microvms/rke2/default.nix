@@ -145,8 +145,6 @@ in
 
           services.rke2 = {
             enable = true;
-            # Upgrade the cluster from 1.34 through 1.35 before adopting 1.36.
-            package = pkgs.rke2_1_35;
             role = "server";
             cni = "cilium";
             cisHardening = true;
@@ -154,9 +152,9 @@ in
             nodeIP = topology.service.rke2Address;
             tokenFile = cfg.tokenFile;
             images = [
+              # The core archive includes Traefik starting with RKE2 1.36.
               config.services.rke2.package.images-core-linux-amd64-tar-zst
               config.services.rke2.package.images-cilium-linux-amd64-tar-zst
-              config.services.rke2.package.images-traefik-linux-amd64-tar-zst
             ];
             extraKubeProxyConfig = {
               # The image's nft userspace crashes on rules created by the

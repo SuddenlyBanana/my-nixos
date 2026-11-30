@@ -1,4 +1,4 @@
-{ lib, pkgs, ... }:
+{ config, lib, pkgs, ... }:
 
 {
   imports = [ ./steam ];
@@ -30,6 +30,16 @@
       };
     };
   };
+
+  environment.etc."geoclue/conf.d/90-geoip.conf".text = lib.generators.toINI { } {
+    ip = {
+      enable = true;
+      method = "ichnaea";
+    };
+  };
+  systemd.services.geoclue.restartTriggers = [
+    config.environment.etc."geoclue/conf.d/90-geoip.conf".source
+  ];
 
   programs = {
     hyprland = {
@@ -101,6 +111,11 @@
     corefonts
     vista-fonts
   ];
+
+  fonts.fontconfig = {
+    defaultFonts.sansSerif = [ "Segoe UI" ];
+    subpixel.rgba = "rgb";
+  };
 
   security.rtkit.enable = true;
   security.sudo.wheelNeedsPassword = false;
